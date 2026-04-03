@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can read their own document
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false; // All writes via backend Admin SDK
+    }
+
+    // Patients readable by authenticated users (via backend)
+    match /patients/{patientId} {
+      allow read, write: if false; // All access via Admin SDK
+    }
+
+    match /doctors/{doctorId} {
+      allow read, write: if false;
+    }
+
+    match /appointments/{appointmentId} {
+      allow read, write: if false;
+    }
+
+    match /messages/{messageId} {
+      allow read, write: if false;
+    }
+
+    match /emergency_cases/{caseId} {
+      allow read, write: if false;
+    }
+
+    match /medical_files/{fileId} {
+      allow read, write: if false;
+    }
+
+    match /notifications/{notifId} {
+      allow read, write: if false;
+    }
+
+    match /audit_logs/{logId} {
+      allow read, write: if false;
+    }
+  }
+}
