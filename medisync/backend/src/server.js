@@ -60,8 +60,17 @@ app.use('/api/reports', reportRoutes);
 // Health check
 app.get('/health', (_req, res) => res.json({ status: 'ok', timestamp: new Date().toISOString() }));
 
-// 404
-app.use((_req, res) => res.status(404).json({ success: false, message: 'Route not found.' }));
+// Serve static files from the frontend build
+const path = require('path');
+app.use(express.static(path.join(__dirname, '../../frontend/dist')));
+
+// Serve index.html for any remaining routes to support SPA
+app.get('*', (req, res) => {
+  if (req.path.startsWith('/api')) {
+    return res.status(404).json({ success: false, message: 'API route not found.' });
+  }
+  res.sendFile(path.join(__dirname, '../../frontend/dist/index.html'));
+});
 
 // Global error handler
 app.use((err, _req, res, _next) => {

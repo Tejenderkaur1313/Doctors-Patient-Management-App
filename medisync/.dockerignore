@@ -1,0 +1,12 @@
+node_modules
+dist
+frontend/dist
+backend/node_modules
+frontend/node_modules
+.git
+.env (unless you want it in the image, but we copy it separately)
+ELECTRON_BUILDER_CACHE
+release
+*.exe
+*.dmg
+*.zip
